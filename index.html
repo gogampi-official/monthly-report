@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>월말 학습 리포트 — 사전신청</title>
+<style>
+  @font-face {
+    font-family: 'Gowun Batang';
+    src: url('fonts/GowunBatang-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Gowun Batang';
+    src: url('fonts/GowunBatang-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('fonts/Pretendard-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('fonts/Pretendard-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('fonts/Pretendard-SemiBold.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: block;
+  }
+
+  :root {
+    --paper: #FAF8F4;
+    --paper-raise: #FFFDF8;
+    --ink: #1E242B;
+    --ink-2: #2F363D;
+    --muted: #4A5058;
+    --faint: #6E747A;
+    --rule: rgba(30, 36, 43, 0.14);
+    --rule-soft: rgba(30, 36, 43, 0.09);
+    --sage: #2F5D50;
+    --sage-deep: #244A40;
+    --sage-wash: rgba(47, 93, 80, 0.07);
+    --sand: #F2EEE4;
+    --sand-soft: #F5F1E8;
+    --serif: 'Gowun Batang', 'Nanum Myeongjo', serif;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  [hidden] { display: none !important; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: -0.004em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    word-break: keep-all;
+  }
+
+  ::selection { background: rgba(47, 93, 80, 0.16); }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 3px;
+  }
+
+  img { max-width: 100%; height: auto; display: block; }
+
+  .wrap {
+    width: min(1120px, 100% - 48px);
+    margin-inline: auto;
+  }
+
+  /* ---------- header ---------- */
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(250, 248, 244, 0.94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .head-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 64px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--sage);
+    flex: 0 0 auto;
+    transform: translateY(-1px);
+  }
+  .head-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.2vw, 30px);
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+  .head-nav a { padding: 6px 0; transition: color 0.15s ease; white-space: nowrap; }
+  .head-nav a:hover { color: var(--sage); }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 15px 28px;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15.5px;
+    letter-spacing: 0.005em;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .btn-primary {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #FAF8F4;
+  }
+  .btn-primary:hover { background: var(--sage-deep); border-color: var(--sage-deep); }
+  .btn-outline {
+    background: transparent;
+    border-color: rgba(30, 36, 43, 0.32);
+    color: var(--ink);
+  }
+  .btn-outline:hover { border-color: var(--ink); background: rgba(30, 36, 43, 0.035); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: clamp(60px, 8.4vw, 116px) 0 clamp(56px, 7vw, 96px);
+  }
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+    color: var(--sage);
+  }
+  .hero-kicker::after {
+    content: "";
+    height: 1px;
+    width: 44px;
+    background: var(--sage);
+    opacity: 0.55;
+  }
+  .hero h1 {
+    margin-top: 26px;
+    max-width: 900px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(31px, 4.5vw, 55px);
+    line-height: 1.44;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+  .hero h1 .accent { color: var(--sage); }
+  .hero-lead {
+    margin-top: clamp(22px, 2.8vw, 32px);
+    max-width: 660px;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(16px, 1.4vw, 18.5px);
+    line-height: 1.9;
+    letter-spacing: -0.003em;
+    color: var(--ink-2);
+  }
+  .hero-actions {
+    margin-top: clamp(30px, 3.6vw, 44px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-actions .btn { min-width: 204px; }
+
+  /* ---------- section frame ---------- */
+  .section {
+    padding: clamp(56px, 7.2vw, 104px) 0;
+    border-top: 1px solid var(--rule-soft);
+    scroll-margin-top: 64px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: clamp(26px, 3.6vw, 44px);
+  }
+  .sec-num {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--sage);
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+  }
+  .sec-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.36;
+    letter-spacing: -0.017em;
+    color: var(--ink);
+  }
+
+  /* ---------- 01 sample report ---------- */
+  .sample-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 330px) minmax(0, 600px);
+    justify-content: space-between;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+  .sample-copy {
+    position: sticky;
+    top: 96px;
+  }
+  .sample-caption {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(20px, 2.1vw, 25px);
+    line-height: 1.62;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+  }
+  .sample-caption .note {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 13.5px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .sample-desc {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule-soft);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: -0.003em;
+    color: var(--muted);
+  }
+  .report-frame {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid rgba(30, 36, 43, 0.11);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 2px rgba(30, 36, 43, 0.04),
+      0 30px 66px -34px rgba(30, 36, 43, 0.28);
+  }
+  .report-frame img { width: 100%; }
+  .report-stack { width: 100%; min-width: 0; }
+  .report-zoom {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .report-zoom img { width: 100%; height: auto; display: block; }
+  .report-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 14px;
+    margin-top: 16px;
+  }
+  .report-expand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 24px;
+    border: 1px solid rgba(30, 36, 43, 0.32);
+    border-radius: 2px;
+    background: transparent;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .report-expand:hover { border-color: var(--ink); background: rgba(30, 36, 43, 0.035); }
+  .report-more-note {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ---------- 02 who ---------- */
+  .who-list {
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+  .who-list li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: clamp(22px, 2.8vw, 32px) 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .who-list .tick {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--sage);
+    margin-top: 0.95em;
+  }
+  .who-list p {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(19px, 2.1vw, 24px);
+    line-height: 1.62;
+    letter-spacing: -0.013em;
+    color: var(--ink);
+  }
+
+  /* ---------- 03 how ---------- */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(22px, 3.4vw, 46px);
+  }
+  .steps li {
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+  }
+  .step-num {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(32px, 3.2vw, 40px);
+    line-height: 1;
+    color: var(--sage);
+    margin-bottom: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+  .steps p {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.86;
+    letter-spacing: -0.003em;
+    color: var(--ink-2);
+  }
+
+  /* ---------- 04 benefit ---------- */
+  .benefit-panel {
+    background: var(--sand);
+    padding: clamp(30px, 4.6vw, 56px);
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: start;
+  }
+  .benefit-head { display: block; }
+  .benefit-head .sec-num { display: block; margin-bottom: 12px; }
+  .benefit-head .sec-title { display: block; }
+  .benefit-list { list-style: none; }
+  .benefit-list li {
+    padding: clamp(16px, 2vw, 21px) 0;
+    border-top: 1px solid rgba(30, 36, 43, 0.12);
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(17.5px, 1.9vw, 21px);
+    line-height: 1.72;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .benefit-list li:first-child { border-top: none; padding-top: 0; }
+  .benefit-list li:last-child { padding-bottom: 0; }
+
+  /* ---------- 05 faq ---------- */
+  .faq { max-width: 820px; }
+  .faq-item {
+    padding: clamp(22px, 2.8vw, 30px) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .faq-q {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(19px, 2.1vw, 23px);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+  .faq-q .q {
+    flex: 0 0 auto;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    transform: translateY(-1px);
+  }
+  .faq-a {
+    margin-top: 10px;
+    padding-left: 26px;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.86;
+    letter-spacing: -0.003em;
+    color: var(--muted);
+  }
+
+  /* ---------- 06 form ---------- */
+  .form-note {
+    margin-top: -18px;
+    margin-bottom: clamp(28px, 3.4vw, 40px);
+    max-width: 640px;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16.5px;
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+  .form-shell { max-width: 760px; }
+  .apply-form { display: flex; flex-direction: column; gap: clamp(26px, 3vw, 34px); }
+
+  .field { border: none; min-width: 0; }
+  .field-label {
+    display: block;
+    padding: 0;
+    margin-bottom: 11px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15.5px;
+    line-height: 1.5;
+    letter-spacing: -0.003em;
+    color: var(--ink);
+  }
+  .tag {
+    display: inline;
+    margin-left: 5px;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .tag.req { color: var(--sage); }
+  .tag.optional { color: var(--faint); }
+
+  .field input[type="text"],
+  .field input[type="email"] {
+    width: 100%;
+    height: 52px;
+    padding: 0 15px;
+    border: 1px solid rgba(30, 36, 43, 0.2);
+    border-radius: 2px;
+    background: var(--paper-raise);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: -0.002em;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field input[type="text"]::placeholder,
+  .field input[type="email"]::placeholder { color: #8C9196; opacity: 1; }
+  .field input[type="text"]:hover,
+  .field input[type="email"]:hover { border-color: rgba(30, 36, 43, 0.36); }
+  .field input[type="text"]:focus,
+  .field input[type="email"]:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.13);
+  }
+
+  .contact-entry { margin-top: 10px; }
+  .field-help {
+    margin-top: 10px;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 13.5px;
+    line-height: 1.55;
+    letter-spacing: -0.002em;
+    color: var(--muted);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .options { display: grid; gap: 10px; }
+  .options.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .options.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 11px 13px;
+    border: 1px solid rgba(30, 36, 43, 0.2);
+    border-radius: 2px;
+    background: var(--paper-raise);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 15.5px;
+    line-height: 1.4;
+    letter-spacing: -0.003em;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .opt:hover { border-color: rgba(30, 36, 43, 0.4); }
+  .opt input[type="radio"] {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--sage);
+    cursor: pointer;
+  }
+  .opt span { min-width: 0; }
+  .opt:has(input:checked) {
+    border-color: var(--sage);
+    background: var(--sage-wash);
+    box-shadow: inset 0 0 0 1px var(--sage);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .extra-wrap { margin-top: 10px; }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 16px;
+    border: 1px solid rgba(30, 36, 43, 0.2);
+    border-radius: 2px;
+    background: var(--paper-raise);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+  .consent:has(input:checked) { border-color: var(--sage); background: var(--sage-wash); }
+  .consent input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 19px;
+    height: 19px;
+    margin: 1px 0 0;
+    accent-color: var(--sage);
+    cursor: pointer;
+  }
+  .consent span {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 15.5px;
+    line-height: 1.6;
+    letter-spacing: -0.003em;
+    color: var(--ink-2);
+  }
+
+  /* 개인정보 수집·이용 안내 (접기/펼치기) */
+  .privacy-note {
+    margin-top: 12px;
+    padding: 10px 2px 0;
+    border-top: 1px solid var(--rule-soft);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.65;
+    letter-spacing: -0.002em;
+    color: var(--muted);
+  }
+  .privacy-note summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: rgba(30, 36, 43, 0.26);
+    text-underline-offset: 3px;
+  }
+  .privacy-note summary::-webkit-details-marker { display: none; }
+  .privacy-note summary::after {
+    content: "+";
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--faint);
+  }
+  .privacy-note[open] summary::after { content: "−"; }
+  .privacy-note summary:hover { color: var(--ink); }
+  .privacy-list {
+    margin-top: 10px;
+    display: grid;
+    gap: 4px;
+  }
+  .privacy-list div {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .privacy-list dt { color: var(--faint); }
+  .privacy-list dd { margin: 0; color: var(--muted); }
+
+  .submit-row { margin-top: 6px; }
+  .btn-submit {
+    width: 100%;
+    min-height: 58px;
+    font-size: 17px;
+    letter-spacing: 0.005em;
+  }
+  .btn-submit[disabled] {
+    opacity: 0.72;
+    cursor: default;
+  }
+  .btn-submit[disabled]:hover {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+  .form-error {
+    margin-top: 12px;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: -0.002em;
+    color: #8A3B2E;
+  }
+
+  /* ---------- completion ---------- */
+  .done-inner {
+    border: 1px solid var(--rule);
+    background: var(--sand-soft);
+    padding: clamp(36px, 5.4vw, 60px) clamp(22px, 5vw, 56px);
+    text-align: center;
+  }
+  .done-mark {
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--sage);
+    margin: 0 auto 26px;
+  }
+  .done-lead {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(21px, 2.5vw, 28px);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .done-body {
+    margin: 16px auto 0;
+    max-width: 520px;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16.5px;
+    line-height: 1.9;
+    letter-spacing: -0.003em;
+    color: var(--ink-2);
+  }
+  .text-btn {
+    margin-top: 30px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(30, 36, 43, 0.3);
+    padding: 0 0 4px;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .text-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ---------- footer ---------- */
+  .site-foot {
+    border-top: 1px solid var(--rule-soft);
+    padding: 34px 0 46px;
+  }
+  .foot-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--faint);
+  }
+  .foot-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+  }
+  .foot-brand {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+  .foot-contact {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    color: var(--faint);
+  }
+  .foot-top { color: var(--faint); }
+  .foot-top:hover { color: var(--sage); }
+
+  /* ---------- lightbox ---------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(0px, 3.2vh, 28px) clamp(0px, 3.2vw, 32px);
+    border: 0;
+    background: rgba(24, 28, 33, 0.84);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  @supports (height: 100dvh) {
+    .lightbox { height: 100dvh; }
+  }
+  .lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox::backdrop { background: transparent; }
+  .lightbox-shell {
+    width: min(860px, 100%);
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid rgba(30, 36, 43, 0.22);
+    box-shadow: 0 36px 90px -24px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  .lightbox-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 14px 10px 18px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .lightbox-title {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13.5px;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lightbox-close {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 8px 18px;
+    border: 1px solid rgba(30, 36, 43, 0.32);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .lightbox-close:hover { border-color: var(--ink); background: rgba(30, 36, 43, 0.045); }
+  .lightbox-hint {
+    display: none;
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--rule-soft);
+    background: var(--sand-soft);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .lightbox-scroll {
+    flex: 1 1 auto;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: var(--sand-soft);
+  }
+  .lightbox-scroll:focus-visible { outline-offset: -3px; }
+  .lightbox-sheet {
+    width: min(100%, 820px);
+    margin: 0 auto;
+    background: var(--paper);
+  }
+  .lightbox-sheet img { width: 100%; height: auto; display: block; }
+  html.lightbox-open, html.lightbox-open body { overflow: hidden; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 960px) {
+    .sample-grid { grid-template-columns: minmax(0, 1fr); }
+    .sample-copy { position: static; }
+    .report-stack { max-width: 600px; margin: 0 auto; }
+    .benefit-panel { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 760px) {
+    .wrap { width: min(1120px, 100% - 40px); }
+    .head-inner { height: 56px; gap: 12px; }
+    .brand { font-size: 17px; gap: 8px; }
+    .head-nav { font-size: 12.5px; gap: 14px; }
+    .head-nav .nav-faq { display: none; }
+    .section { scroll-margin-top: 56px; }
+
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .hero-actions .btn { width: 100%; min-width: 0; }
+
+    .who-list li { grid-template-columns: 26px minmax(0, 1fr); gap: 4px; }
+    .who-list .tick { width: 18px; }
+
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .steps li {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 4px 12px;
+      padding-top: 18px;
+    }
+    .step-num { font-size: 27px; margin-bottom: 0; line-height: 1.25; }
+
+    .benefit-panel { padding: 28px 22px; }
+    .benefit-list li { font-size: 17.5px; }
+
+    .faq-a { padding-left: 0; }
+
+    .report-more-note { display: none; }
+
+    .options.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .options.cols-2 { grid-template-columns: minmax(0, 1fr); }
+    .opt { min-height: 48px; padding: 10px 12px; font-size: 15px; }
+    .field input[type="text"],
+    .field input[type="email"] { height: 50px; font-size: 16px; }
+    .form-note { margin-top: -12px; font-size: 15.5px; }
+
+    .lightbox { padding: 0; }
+    .lightbox-shell { width: 100%; height: 100%; border: 0; box-shadow: none; }
+    .lightbox-bar { padding: 8px 10px 8px 14px; }
+    .lightbox-hint { display: block; }
+    .lightbox-sheet { width: 720px; max-width: none; margin: 0; }
+
+    .foot-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .foot-meta { flex-direction: column; gap: 2px; }
+    .privacy-list div { grid-template-columns: 88px minmax(0, 1fr); gap: 6px; }
+  }
+
+  @media (max-width: 380px) {
+    .wrap { width: min(1120px, 100% - 32px); }
+    .head-nav .nav-sample { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">월말 학습 리포트</a>
+    <nav class="head-nav" aria-label="페이지 안내">
+      <a class="nav-sample" href="#sample">샘플 리포트</a>
+      <a class="nav-faq" href="#faq">자주 묻는 것</a>
+      <a href="#apply">사전신청</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="hero-kicker">1인 과외·공부방 선생님을 위한</p>
+      <h1 id="hero-title">월말마다, 학부모님께 보낼 말을 <span class="accent">처음부터</span> 쓰고 계신가요?</h1>
+      <p class="hero-lead">수업이 끝날 때마다 30초만 메모해 두세요. 월말이 되면 학생별 리포트 1장과 남은 회차·수업료 안내 문구가 정리돼서 나옵니다. 보내기 전에 선생님이 직접 읽고 고칠 수 있어요.</p>
+      <div class="hero-actions">
+        <a class="btn btn-outline" href="#sample">샘플 리포트 먼저 보기</a>
+        <a class="btn btn-primary" href="#apply">사전신청하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Sample report -->
+  <section class="section" id="sample" aria-labelledby="sample-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title" id="sample-title">샘플 리포트</h2>
+      </header>
+      <div class="sample-grid">
+        <div class="sample-copy">
+          <p class="sample-caption">학부모님께 이렇게 한 장으로 보내실 수 있어요.<span class="note">(가상 학생 예시입니다)</span></p>
+          <p class="sample-desc">이번 달 한 줄, 잘한 것, 다음 달 목표, 집에서 도와주실 것까지. 점수 자랑이 아니라, 선생님이 학생을 보고 있다는 게 전해지는 리포트예요. 수업 기록은 맨 아래에 작게 넣고, 수업료 얘기는 리포트와 분리했습니다.</p>
+        </div>
+        <div class="report-stack">
+          <figure class="report-frame">
+            <button type="button" class="report-zoom" id="sampleZoom" aria-label="샘플 리포트 크게 보기" aria-haspopup="dialog" aria-controls="sampleLightbox">
+              <img src="sample-report-v2-line.png" alt="가상 학생 이서준 학생의 2026년 12월 학습 리포트 샘플. 중등 영어 1:1, 담당 김민지 선생님." width="1440" height="2654">
+            </button>
+          </figure>
+          <div class="report-more">
+            <button type="button" class="report-expand" id="sampleExpand" aria-haspopup="dialog" aria-controls="sampleLightbox">크게 보기</button>
+            <span class="report-more-note">작은 글씨는 눌러서 크게 읽어 보세요.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 For who -->
+  <section class="section" id="for-who" aria-labelledby="for-who-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title" id="for-who-title">이런 선생님께 맞습니다</h2>
+      </header>
+      <ul class="who-list">
+        <li>
+          <span class="tick" aria-hidden="true"></span>
+          <p>학생 수가 많지 않아 학원 프로그램까지는 필요 없는 1인 과외·공부방 선생님</p>
+        </li>
+        <li>
+          <span class="tick" aria-hidden="true"></span>
+          <p>월말 피드백을 보내고는 싶은데, 매번 문장 만드는 데 시간이 걸리는 분</p>
+        </li>
+        <li>
+          <span class="tick" aria-hidden="true"></span>
+          <p>남은 회차·수업료 안내를 꺼낼 때마다 괜히 조심스러워지는 분</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 How it works -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title" id="how-title">이렇게 됩니다</h2>
+      </header>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <p>수업이 끝나면 출결·숙제·한 줄 평가만 30초 메모합니다.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <p>월말이 되면 학생별 리포트 1장이 만들어집니다. 보내기 전에 선생님이 직접 고칠 수 있습니다.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <p>남은 회차와 수업료 안내는 따로, 어색하지 않은 문구로 정리됩니다. 자동으로 발송하지는 않아요. 보내는 건 언제나 선생님입니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 Benefit -->
+  <section class="section" id="benefit" aria-labelledby="benefit-title">
+    <div class="wrap">
+      <div class="benefit-panel">
+        <header class="benefit-head">
+          <span class="sec-num">04</span>
+          <h2 class="sec-title" id="benefit-title">사전신청하시면</h2>
+        </header>
+        <ul class="benefit-list">
+          <li>가상 데이터로 만든 샘플 리포트 1장을 먼저 보내드립니다. 실제 학생 정보는 받지 않아요.</li>
+          <li>직접 써 보실 수 있는 순서가 되면 가장 먼저 알려드립니다.</li>
+          <li>가격은 아직 정하지 않았습니다. 사전신청은 결제 약속이 아니에요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title" id="faq-title">자주 묻는 것</h2>
+      </header>
+      <div class="faq">
+        <div class="faq-item">
+          <p class="faq-q"><span class="q" aria-hidden="true">Q</span><span>학생 정보를 올려야 하나요?</span></p>
+          <p class="faq-a">아니요. 사전신청 단계에서는 받지 않습니다. 샘플도 가상 데이터로 만들었어요.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q"><span class="q" aria-hidden="true">Q</span><span>학부모님께 자동으로 발송되나요?</span></p>
+          <p class="faq-a">아니요. 문구까지만 정리하고, 발송은 선생님이 직접 하십니다.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q"><span class="q" aria-hidden="true">Q</span><span>학원용 프로그램과 뭐가 다른가요?</span></p>
+          <p class="faq-a">학원 운영 전체가 아니라, 1인 선생님의 월말 리포트와 정산 안내만 합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Apply -->
+  <section class="section" id="apply" aria-labelledby="apply-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">06</span>
+        <h2 class="sec-title" id="apply-title">사전신청하기</h2>
+      </header>
+      <div class="form-shell">
+        <p class="form-note">1분이면 됩니다. 샘플 리포트부터 보내드릴게요. 실제 학생 정보는 적지 마세요.</p>
+
+        <form class="apply-form" id="applyForm" action="#apply" method="post" novalidate>
+          <div class="field">
+            <label class="field-label" for="f-name">이름 또는 닉네임 <span class="tag req">필수</span></label>
+            <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="예: 김민지 선생님">
+          </div>
+
+          <fieldset class="field">
+            <legend class="field-label">연락받을 곳 <span class="tag req">필수</span></legend>
+            <div class="options cols-2 contact-channels">
+              <label class="opt"><input type="radio" name="contact_channel" value="이메일" checked><span>이메일</span></label>
+              <label class="opt"><input type="radio" name="contact_channel" value="카카오톡 아이디"><span>카카오톡 아이디</span></label>
+            </div>
+            <div class="contact-entry">
+              <label class="sr-only" id="f-contact-label" for="f-contact">이메일</label>
+              <input id="f-contact" name="contact" type="email" required autocomplete="email" inputmode="email" placeholder="예: teacher@example.com">
+            </div>
+            <p class="field-help" id="contactHelp">선택한 곳으로 샘플 리포트와 사전신청 안내를 보내드립니다.</p>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="f-subject">가르치는 과목·대상 <span class="tag req">필수</span></label>
+            <input id="f-subject" name="subject" type="text" required placeholder="예: 초등 수학, 중등 영어, 피아노">
+          </div>
+
+          <fieldset class="field">
+            <legend class="field-label">지금 학생 수 <span class="tag req">필수</span></legend>
+            <div class="options cols-5">
+              <label class="opt"><input type="radio" name="students" value="5명 미만" required><span>5명 미만</span></label>
+              <label class="opt"><input type="radio" name="students" value="5–10명"><span>5–10명</span></label>
+              <label class="opt"><input type="radio" name="students" value="11–20명"><span>11–20명</span></label>
+              <label class="opt"><input type="radio" name="students" value="21–30명"><span>21–30명</span></label>
+              <label class="opt"><input type="radio" name="students" value="30명 초과"><span>30명 초과</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">샘플을 받아보고, 실제 학생 1명으로 먼저 써볼 의향이 있으세요? <span class="tag req">필수</span></legend>
+            <div class="options cols-2">
+              <label class="opt"><input type="radio" name="intent" value="네, 써볼게요" required><span>네, 써볼게요</span></label>
+              <label class="opt"><input type="radio" name="intent" value="샘플 보고 정할게요"><span>샘플 보고 정할게요</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">월말 리포트에서 제일 귀찮은 것 <span class="tag optional">선택</span></legend>
+            <div class="options cols-2">
+              <label class="opt"><input type="radio" name="pain" value="문장 쓰기"><span>문장 쓰기</span></label>
+              <label class="opt"><input type="radio" name="pain" value="남은 회차·수업료 안내"><span>남은 회차·수업료 안내</span></label>
+              <label class="opt"><input type="radio" name="pain" value="출결·회차 정리"><span>출결·회차 정리</span></label>
+              <label class="opt"><input type="radio" name="pain" value="기타"><span>기타</span></label>
+            </div>
+            <div class="extra-wrap" id="painExtraWrap" hidden>
+              <input id="f-pain-etc" name="pain_etc" type="text" placeholder="직접 입력해 주세요" aria-label="기타 직접 입력" disabled>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">개인정보 수집·이용 동의 <span class="tag req">필수</span></legend>
+            <label class="consent">
+              <input type="checkbox" name="consent" required>
+              <span>샘플 발송과 사전신청 안내 연락에만 사용합니다.</span>
+            </label>
+            <details class="privacy-note">
+              <summary>개인정보 수집·이용 안내</summary>
+              <dl class="privacy-list">
+                <div><dt>수집 항목</dt><dd>이름 또는 닉네임, 연락처(이메일 또는 카카오톡 아이디), 가르치는 과목·대상, 학생 수 등 설문 응답</dd></div>
+                <div><dt>수집·이용 목적</dt><dd>샘플 리포트 발송 및 사전신청 안내</dd></div>
+                <div><dt>보유 기간</dt><dd>사전신청 종료 후 3개월 또는 철회 요청 시 즉시 파기</dd></div>
+                <div><dt>운영</dt><dd>고감피 (GOGAMPI)</dd></div>
+              </dl>
+            </details>
+          </fieldset>
+
+          <div class="submit-row">
+            <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">사전신청 완료하기</button>
+            <p class="form-error" id="formError" role="alert" hidden>전송에 실패했어요. 잠시 후 다시 시도해 주세요.</p>
+          </div>
+        </form>
+
+        <div class="done" id="donePanel" hidden tabindex="-1">
+          <div class="done-inner">
+            <span class="done-mark" aria-hidden="true"></span>
+            <p class="done-lead">신청해 주셔서 감사합니다.</p>
+            <p class="done-body">샘플 리포트를 보내드릴게요. 써 보실 수 있는 순서가 되면 가장 먼저 알려드릴게요. 가격은 아직 정하지 않았고, 사전신청은 결제 약속이 아닙니다.</p>
+            <button type="button" class="text-btn" id="resetBtn">다시 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-meta">
+      <span class="foot-brand">고감피 (GOGAMPI)</span>
+      <span class="foot-contact">문의: gogampi.official@proton.me</span>
+    </div>
+    <a class="foot-top" href="#top">맨 위로 ↑</a>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="sampleLightbox" aria-labelledby="lightboxTitle">
+  <div class="lightbox-shell">
+    <div class="lightbox-bar">
+      <p class="lightbox-title" id="lightboxTitle">샘플 리포트 크게 보기</p>
+      <button type="button" class="lightbox-close" id="lightboxClose">닫기</button>
+    </div>
+    <p class="lightbox-hint">손가락으로 밀어 좌우·위아래로 볼 수 있어요.</p>
+    <div class="lightbox-scroll" id="lightboxScroll" tabindex="0" aria-label="샘플 리포트 본문">
+      <div class="lightbox-sheet">
+        <img src="sample-report-v2-line.png" alt="가상 학생 이서준 학생의 2026년 12월 학습 리포트 샘플. 중등 영어 1:1, 담당 김민지 선생님." width="1440" height="2654">
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var form = document.getElementById('applyForm');
+  var done = document.getElementById('donePanel');
+  var resetBtn = document.getElementById('resetBtn');
+  var submitBtn = document.getElementById('submitBtn');
+  var errorMsg = document.getElementById('formError');
+  /* Google Form 「[고감피] 월말 학습 리포트 사전신청」 응답 엔드포인트 (0원 백엔드) */
+  var FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSd52MJLZemAmxf87Nsc532hG9uTJpXmvivDF6lsMVhxMxp-Kg/formResponse';
+  var ENTRY = {
+    name: 'entry.2028666928',
+    contactChannel: 'entry.609657431',
+    contact: 'entry.712921816',
+    subject: 'entry.2062678224',
+    students: 'entry.307628503',
+    intent: 'entry.1659786258',
+    pain: 'entry.1561799360',
+    consent: 'entry.284541970'
+  };
+  var SUBMIT_LABEL = submitBtn ? submitBtn.textContent : '사전신청 완료하기';
+  var submitting = false;
+  var extraWrap = document.getElementById('painExtraWrap');
+  var etcInput = document.getElementById('f-pain-etc');
+  var painRadios = form.querySelectorAll('input[name="pain"]');
+  var contactInput = document.getElementById('f-contact');
+  var contactLabel = document.getElementById('f-contact-label');
+  var channelRadios = form.querySelectorAll('input[name="contact_channel"]');
+  var CONTACT_EMAIL = { type: 'email', placeholder: '예: teacher@example.com', autocomplete: 'email', inputmode: 'email', label: '이메일' };
+  var CONTACT_KAKAO = { type: 'text', placeholder: '카카오톡 아이디 입력', autocomplete: 'off', inputmode: 'text', label: '카카오톡 아이디' };
+
+  function isKakaoChannel() {
+    var checked = form.querySelector('input[name="contact_channel"]:checked');
+    return !!checked && checked.value === '카카오톡 아이디';
+  }
+
+  function syncContact(clearValue) {
+    var conf = isKakaoChannel() ? CONTACT_KAKAO : CONTACT_EMAIL;
+    if (contactInput.type !== conf.type) { contactInput.type = conf.type; }
+    contactInput.placeholder = conf.placeholder;
+    contactInput.setAttribute('autocomplete', conf.autocomplete);
+    contactInput.setAttribute('inputmode', conf.inputmode);
+    if (contactLabel) { contactLabel.textContent = conf.label; }
+    if (clearValue) { contactInput.value = ''; }
+  }
+
+  Array.prototype.forEach.call(channelRadios, function (r) {
+    r.addEventListener('change', function () {
+      syncContact(true);
+      contactInput.focus();
+    });
+  });
+
+  syncContact(false);
+
+  function syncExtra() {
+    var checked = form.querySelector('input[name="pain"]:checked');
+    var isEtc = !!checked && checked.value === '기타';
+    extraWrap.hidden = !isEtc;
+    etcInput.disabled = !isEtc;
+    if (!isEtc) { etcInput.value = ''; }
+  }
+
+  Array.prototype.forEach.call(painRadios, function (r) {
+    r.addEventListener('change', function () {
+      syncExtra();
+      if (!extraWrap.hidden) { etcInput.focus(); }
+    });
+  });
+
+  function validate() {
+    if (form.checkValidity()) { return true; }
+    var invalids = form.querySelectorAll(':invalid');
+    var firstInvalid = null;
+    for (var i = 0; i < invalids.length; i++) {
+      if (invalids[i].matches('input, select, textarea')) { firstInvalid = invalids[i]; break; }
+    }
+    if (!firstInvalid) { firstInvalid = invalids[0] || null; }
+    if (firstInvalid && typeof firstInvalid.reportValidity === 'function') {
+      firstInvalid.reportValidity();
+    }
+    if (firstInvalid && typeof firstInvalid.focus === 'function') {
+      firstInvalid.focus();
+    }
+    return false;
+  }
+
+  function checkedValue(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function buildPayload() {
+    var data = new FormData();
+    data.append(ENTRY.name, document.getElementById('f-name').value.trim());
+    data.append(ENTRY.contactChannel, checkedValue('contact_channel'));
+    data.append(ENTRY.contact, contactInput.value.trim());
+    data.append(ENTRY.subject, document.getElementById('f-subject').value.trim());
+    data.append(ENTRY.students, checkedValue('students'));
+    data.append(ENTRY.intent, checkedValue('intent'));
+    var pain = checkedValue('pain');
+    if (pain === '기타') {
+      var etc = etcInput.value.trim();
+      pain = etc ? '기타: ' + etc : '기타';
+    }
+    if (pain) { data.append(ENTRY.pain, pain); }
+    data.append(ENTRY.consent, '동의');
+    return data;
+  }
+
+  function setSubmitting(on) {
+    submitting = on;
+    if (!submitBtn) { return; }
+    submitBtn.disabled = on;
+    submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+    submitBtn.textContent = on ? '전송 중...' : SUBMIT_LABEL;
+  }
+
+  function showDone() {
+    form.hidden = true;
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting) { return; }
+    if (errorMsg) { errorMsg.hidden = true; }
+    if (!validate()) { return; }
+    setSubmitting(true);
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (settled) { return; }
+      settled = true;
+      setSubmitting(false);
+      if (errorMsg) { errorMsg.hidden = false; }
+    }, 20000);
+    fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: buildPayload() })
+      .then(function () {
+        if (settled) { return; }
+        settled = true;
+        clearTimeout(timer);
+        setSubmitting(false);
+        showDone();
+      })
+      .catch(function () {
+        if (settled) { return; }
+        settled = true;
+        clearTimeout(timer);
+        setSubmitting(false);
+        if (errorMsg) { errorMsg.hidden = false; }
+      });
+  });
+
+  resetBtn.addEventListener('click', function () {
+    form.reset();
+    syncExtra();
+    syncContact(true);
+    setSubmitting(false);
+    if (errorMsg) { errorMsg.hidden = true; }
+    done.hidden = true;
+    form.hidden = false;
+    document.getElementById('f-name').focus();
+  });
+
+  /* ---- sample report lightbox ---- */
+  var lightbox = document.getElementById('sampleLightbox');
+  var lightboxScroll = document.getElementById('lightboxScroll');
+  var lightboxClose = document.getElementById('lightboxClose');
+  var lightboxTriggers = [document.getElementById('sampleZoom'), document.getElementById('sampleExpand')];
+  var lastTrigger = null;
+
+  function openLightbox(trigger) {
+    if (!lightbox || typeof lightbox.showModal !== 'function') { return; }
+    lastTrigger = trigger || null;
+    if (lightbox.open) { return; }
+    lightbox.showModal();
+    document.documentElement.classList.add('lightbox-open');
+    lightboxScroll.scrollTop = 0;
+    lightboxScroll.scrollLeft = 0;
+  }
+
+  function closeLightbox() {
+    if (lightbox && lightbox.open) { lightbox.close(); }
+  }
+
+  Array.prototype.forEach.call(lightboxTriggers, function (btn) {
+    if (!btn) { return; }
+    btn.addEventListener('click', function () { openLightbox(btn); });
+  });
+
+  if (lightboxClose) { lightboxClose.addEventListener('click', closeLightbox); }
+
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) { closeLightbox(); }
+    });
+    lightbox.addEventListener('close', function () {
+      document.documentElement.classList.remove('lightbox-open');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') { lastTrigger.focus(); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
